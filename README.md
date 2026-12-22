@@ -18,15 +18,15 @@ Keep it open in a browser tab or in a narrow window next to your work.
 
 ## The games
 
-The interface is in Hebrew. The name in brackets is the one on the button.
+The interface is in Hebrew.
 
 | Game | Goal | How to play |
 | --- | --- | --- |
-| **2048** (2048) | Merge equal tiles into bigger ones | Arrow keys, drag on the board, or the on-screen arrows |
-| **Sudoku** (סודוקו) | Fill the grid with no repeats in any row, column or box | Pick a cell, then type a number or use the number pad |
-| **Minesweeper** (שולה מוקשים) | Open every safe cell on a 9×9 board with 10 mines | Click to open; right-click or press `F` to flag |
-| **Memory** (זיכרון) | Find all eight pairs in as few tries as possible | Flip two cards at a time |
-| **15 Puzzle** (פאזל 15) | Put the tiles in order from 1 to 15 | Click a tile or use the arrow keys |
+| **2048** | Merge equal tiles into bigger ones | Arrow keys, drag on the board, or the on-screen arrows |
+| **Sudoku** | Fill the grid with no repeats in any row, column or box | Pick a cell, then type a number or use the number pad |
+| **Minesweeper** | Open every safe cell on a 9×9 board with 10 mines | Click to open; right-click or press `F` to flag |
+| **Memory** | Find all eight pairs in as few tries as possible | Flip two cards at a time |
+| **15 Puzzle** | Put the tiles in order from 1 to 15 | Click a tile or use the arrow keys |
 
 A few details:
 
