@@ -1,6 +1,6 @@
 # Side Game
 
-Five calm puzzle games for the moments when you are waiting for something else.
+Seven calm games for the moments when you are waiting for something else.
 
 **[Play it here](https://tamirbanay.github.io/side-game/)**
 
@@ -14,11 +14,11 @@ Side Game is built to be interrupted:
 - **Saved after every move.** Close the tab mid-game and pick up where you left off.
 - **Each game is saved separately.** Switch between them without losing progress.
 
-It also helps you get back to work, which is the harder part of a wait:
+It also helps you stay at the screen and get back to work:
 
-- **A note to yourself.** Above the game, write what you will do when the answer arrives. It stays in view while you play.
-- **A gentle reminder.** After a number of moves, or when a game ends, the note's label asks whether the answer is ready. There is no sound or pop-up, and the game goes on. The page cannot tell when your answer has really arrived.
-- **A break without a game.** The last button suggests one small thing to do away from the screen, such as looking into the distance or drinking some water.
+- **It tells you when the answer is ready.** Run it on your own computer and a line above the game follows Claude Code: working, ready, or waiting for you. See [Know when Claude is done](#know-when-claude-is-done).
+- **Short focus exercises.** In Order and Odd One Out take a minute or two and keep your eyes on the board.
+- **A break without a game.** The last button suggests one small thing to do in your chair, such as slow breaths or loosening your shoulders.
 
 There are no streaks, leaderboards or notifications, on purpose. They would make this one more thing to escape to.
 
@@ -35,6 +35,8 @@ The interface is in Hebrew.
 | **Minesweeper** | Open every safe cell on a 9×9 board with 10 mines | Click to open; right-click or press `F` to flag |
 | **Memory** | Find all eight pairs in as few tries as possible | Flip two cards at a time |
 | **15 Puzzle** | Put the tiles in order from 1 to 15 | Click a tile or use the arrow keys |
+| **In Order** | Find the numbers from 1 to 25 on a mixed-up board | Click them one after the other |
+| **Odd One Out** | Find the line that leans differently, for ten rounds | Click it; the difference gets smaller each round |
 
 A few details:
 
@@ -49,7 +51,7 @@ A few details:
 
 ## Your data
 
-Progress and your note are stored in your browser's `localStorage`. The page has no accounts, analytics or server of its own, and it does not send your games or your note anywhere. This also means that progress does not follow you to another browser or computer, and clearing the site's data erases it.
+Progress is stored in your browser's `localStorage`. The page has no accounts or analytics, and it does not send your games anywhere. This also means that progress does not follow you to another browser or computer, and clearing the site's data erases it.
 
 ## Run it locally
 
@@ -59,20 +61,33 @@ There is nothing to install or build.
 git clone https://github.com/TamirBanay/side-game.git
 ```
 
-Then open `index.html` in a browser. To serve it from a local address instead, run this inside the folder and open `http://localhost:8000`:
+Then open `index.html` in a browser.
+
+### Know when Claude is done
+
+This needs Python 3 and Claude Code on the same computer. Run this inside the folder and open `http://localhost:4827`:
 
 ```bash
-python3 -m http.server 8000
+python3 server.py
 ```
+
+When a reply is finished, the line above the game says so, the board gets a bright border and the tab's title changes. There is no sound, and the game goes on.
+
+- `server.py` reads the end of Claude Code's session logs in `~/.claude/projects` to see whether a reply is still being written. It passes only that state to the page, never any text, and it listens on your computer only.
+- It follows every Claude Code session that was active in the last hour, so the line can be about another session.
+- It can tell when Claude asks you a question, but not when it waits for a permission.
+- The log format is internal to Claude Code and may change in a later version.
+- The public page cannot do this, since a website has no access to those logs.
 
 ## How it is built
 
-Plain HTML, CSS and JavaScript, with no dependencies. It follows the system's light or dark theme.
+Plain HTML, CSS and JavaScript, plus one optional Python file, with no dependencies. It follows the system's light or dark theme.
 
 ```
 index.html      Page structure and script order
 style.css       Layout, themes and the look of each game
 app.js          Game switcher, saving, undo and keyboard handling
+server.py       Optional local server that reports when Claude Code is done
 games/          One file per game, plus pause.js for the break (2048.js also holds the shared helpers)
 ```
 
@@ -99,4 +114,4 @@ Each game is one object with plain JSON state that is never changed in place. `a
 2. Load it in `index.html`, after `games/2048.js` and before `app.js`.
 3. Add `myGame` to the `GAMES` list at the top of `app.js`.
 
-`valid` checks a saved game before it is loaded; if it returns `false`, a new game starts. Games can also define `key` for keyboard input, `controls` for buttons under the board, `restore` to adjust a state after undo, and `isOver` and `nudgeAfter` (a number of moves) to time the reminder.
+`valid` checks a saved game before it is loaded; if it returns `false`, a new game starts. Games can also define `key` for keyboard input, `controls` for buttons under the board, and `restore` to adjust a state after undo.

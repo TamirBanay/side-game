@@ -54,7 +54,7 @@ const game2048 = (() => {
   }
 
   return {
-    id: '2048', name: '2048', undoable: true, controlColumns: 4, nudgeAfter: 60,
+    id: '2048', name: '2048', undoable: true, controlColumns: 4,
     isOver: s => DIRECTIONS.every(([d]) => !slide(s.cells, d).moved),
     fresh: prev => ({ cells: spawn(spawn(Array(16).fill(0)).cells).cells, score: 0, best: prev ? prev.best : 0 }),
     valid: s => !!s && Array.isArray(s.cells) && s.cells.length === 16 && s.cells.some(Boolean) &&

@@ -58,7 +58,7 @@ const sudoku = (() => {
   const digits = list => Array.isArray(list) && list.length === 81 && list.every(n => isCount(n) && n < 10)
 
   return {
-    id: 'sudoku', name: 'סודוקו', undoable: true, controlColumns: 6, nudgeAfter: 12, isOver: s => isDone(s.cells),
+    id: 'sudoku', name: 'סודוקו', undoable: true, controlColumns: 6,
     fresh: () => {
       const given = generate()
       return { given, cells: given, notes: Array(81).fill(0), pick: given.indexOf(0), noting: false }

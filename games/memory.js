@@ -13,7 +13,7 @@ const memory = (() => {
   }
 
   return {
-    id: 'memory', name: 'זיכרון', columns: 4, nudgeAfter: 20, isOver: isDone,
+    id: 'memory', name: 'זיכרון', columns: 4,
     fresh: prev => ({ cards: shuffled([...FACES.keys(), ...FACES.keys()]), up: [], found: [], tries: 0, best: prev ? prev.best : 0 }),
     valid: s => !!s && Array.isArray(s.cards) && s.cards.length === 16 && FACES.every((_, f) => s.cards.filter(c => c === f).length === 2) &&
       Array.isArray(s.up) && s.up.length < 3 && s.up.every(i => isCount(i) && i < 16) &&

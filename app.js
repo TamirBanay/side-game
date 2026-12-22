@@ -1,6 +1,6 @@
 // Each game: { id, name, fresh(prev), valid(state), stats, message, draw, controls?,
-// key?, undoable?, restore?, isOver?, nudgeAfter? }. States are plain JSON and never changed in place.
-const GAMES = [game2048, sudoku, mines, memory, fifteen, pause]
+// key?, undoable?, restore? }. States are plain JSON and never changed in place.
+const GAMES = [game2048, sudoku, mines, memory, fifteen, order, odd, pause]
 const MAX_UNDO = 50
 const $ = id => document.getElementById(id)
 const keyOf = game => 'side-game:' + game.id
@@ -37,32 +37,7 @@ const set = (state, { quiet = false, hint } = {}) => {
   held = { state, undo }
   save()
   render(hint)
-  if (!quiet) countMove(state)
 }
-
-// The note says what to go back to. After a while, or when a game ends, its
-// label asks whether the answer is in. No sound, no timer, and play goes on.
-const NOTE = 'side-game:note'
-let moves = 0, isAsking = false
-const drawFocus = () => {
-  $('focus').classList.toggle('asking', isAsking)
-  $('ask').textContent = isAsking ? 'אולי התשובה כבר מוכנה?' : 'מה אעשה כשהתשובה תגיע?'
-  $('later').style.visibility = isAsking ? 'visible' : 'hidden'
-}
-const setAsking = next => { isAsking = next; moves = 0; drawFocus() }
-const countMove = state => {
-  moves++
-  if (!isAsking && (current.isOver?.(state) || moves >= (current.nudgeAfter || Infinity))) setAsking(true)
-}
-const loadNote = () => {
-  const note = readJson(NOTE)
-  $('note').value = typeof note === 'string' ? note : ''
-}
-$('note').oninput = () => write(NOTE, JSON.stringify($('note').value))
-$('note').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('note').blur() }
-$('later').onclick = () => setAsking(false)
-// Leaving the page is going to look, so the count starts over.
-addEventListener('blur', () => setAsking(false))
 
 const render = hint => {
   const { state, undo } = held
@@ -121,7 +96,7 @@ $('undo').onclick = () => {
 const ARROWS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
 const STEPS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey || e.target === $('note')) return
+  if (e.metaKey || e.ctrlKey || e.altKey) return
   const direction = ARROWS[e.key]
   if (current.key?.(held.state, direction || e.key, set)) return e.preventDefault()
   if (!direction || !current.columns) return
@@ -132,12 +107,50 @@ addEventListener('keydown', e => {
   const x = at % n + STEPS[direction][0], y = Math.floor(at / n) + STEPS[direction][1]
   if (x >= 0 && x < n && y >= 0 && y < cells.length / n) cells[y * n + x].focus()
 })
-addEventListener('storage', e => {
-  if (e.key === NOTE) loadNote()
-  if (e.key === keyOf(current)) { held = load(current); render() }
-})
+addEventListener('storage', e => { if (e.key === keyOf(current)) { held = load(current); render() } })
 
 save()
 render()
-loadNote()
-drawFocus()
+
+// server.py knows when Claude Code is done; the public page has no such thing.
+const TEXT = {
+  idle: 'מחובר לקלוד. אין תשובה בדרך.',
+  working: 'קלוד עובד, אפשר לשחק בנחת.',
+  ready: 'התשובה מוכנה!',
+  waiting: 'קלוד מחכה לתשובה ממך.',
+}
+const TITLE = document.title
+let known = new Map(), shown = 'idle'
+const show = state => {
+  shown = state
+  const calls = state === 'ready' || state === 'waiting'
+  $('claude').hidden = false
+  if ($('claude').textContent !== TEXT[state]) $('claude').textContent = TEXT[state]
+  document.body.classList.toggle('calls', calls)
+  document.title = calls ? '● ' + TEXT[state] : TITLE
+}
+const follow = sessions => {
+  // A reply that was already there when the page opened is no news.
+  const changed = state => sessions.some(s => s.state === state && known.has(s.id) && known.get(s.id) !== state)
+  const has = state => sessions.some(s => s.state === state)
+  const next = changed('waiting') ? 'waiting' : changed('ready') ? 'ready'
+    : changed('working') || !['ready', 'waiting'].includes(shown) ? (has('working') ? 'working' : 'idle') : shown
+  known = new Map(sessions.map(s => [s.id, s.state]))
+  show(next)
+}
+const poll = async () => {
+  try {
+    const reply = await fetch('status')
+    // Another server on this computer, one that only serves files.
+    if (reply.status === 404) return
+    follow((await reply.json()).sessions)
+  } catch {
+    $('claude').hidden = true
+    document.body.classList.remove('calls')
+    document.title = TITLE
+  }
+  setTimeout(poll, 1500)
+}
+if (['localhost', '127.0.0.1'].includes(location.hostname)) poll()
+// Leaving the page is going to look.
+addEventListener('blur', () => { if (!$('claude').hidden) show(known.size && [...known.values()].includes('working') ? 'working' : 'idle') })

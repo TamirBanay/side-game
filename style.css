@@ -6,8 +6,8 @@ main{width:min(100%,400px)}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}
 button:hover{border-color:var(--soft)}
 :focus-visible{outline:2px solid #3b82c4;outline-offset:2px}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
-nav button{min-height:36px;padding:0 7px;font-size:14px;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:16px}
+nav button{min-height:36px;padding:0 2px;font-size:14px;white-space:nowrap}
 [aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;min-height:52px}
 .actions{display:flex;gap:6px}
@@ -46,14 +46,14 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .memory>.found{background:var(--peer);opacity:.65}
 .fifteen>*{background:var(--tile);font-size:clamp(20px,7vw,28px)}
 .fifteen>.gap{background:none}
-#focus{margin-bottom:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
-#focus label{font-size:14px;color:var(--soft)}
-#focus div{display:flex;gap:8px;margin-top:4px}
-#note{flex:1;min-width:0;font:inherit;color:inherit;background:var(--tile);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
-#note::placeholder{color:var(--soft)}
-#later{min-height:40px;white-space:nowrap}
-#focus.asking{border-color:var(--pick);background:var(--peer)}
-#focus.asking label{color:var(--text);font-weight:700}
+#claude{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-align:center;color:var(--soft)}
+.calls #claude{background:var(--pick);border-color:var(--pick);color:var(--pick-text);font-weight:700}
+.calls .grid{outline:3px solid var(--pick);outline-offset:3px}
+.order>*{background:var(--tile);font-size:clamp(18px,6vw,26px)}
+.odd{gap:4px}
+.odd>*{background:var(--tile)}
+.odd i{width:62%;height:4px;border-radius:2px;background:var(--text)}
+.grid>.wrong{box-shadow:inset 0 0 0 3px var(--bad)}
 .pause{display:grid;place-content:center;justify-items:center;gap:8px;min-height:260px;padding:24px;text-align:center;background:var(--peer);border-radius:12px}
 .pause span{font-size:48px;line-height:1}
 .pause h2,.pause p{margin:0}

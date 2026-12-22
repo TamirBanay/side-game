@@ -25,7 +25,7 @@ const fifteen = (() => {
   }
 
   return {
-    id: 'fifteen', name: 'פאזל 15', undoable: true, nudgeAfter: 50, isOver: isDone,
+    id: 'fifteen', name: 'פאזל 15', undoable: true,
     // Shuffled by legal moves alone, so it can always be solved.
     fresh: () => {
       let cells = GOAL
