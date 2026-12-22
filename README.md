@@ -112,4 +112,6 @@ Each game is one object with plain JSON state that is never changed in place. `a
 2. Load it in `index.html`, after `games/2048.js` and before `app.js`.
 3. Add `myGame` to the `GAMES` list at the top of `app.js`.
 
+When you publish a change, raise the `?v=` number on every file in `index.html`. Otherwise browsers may keep using the old files for a few minutes.
+
 `valid` checks a saved game before it is loaded; if it returns `false`, a new game starts. Games can also define `key` for keyboard input, `controls` for buttons under the board, and `restore` to adjust a state after undo.
