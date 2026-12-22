@@ -1,0 +1,19 @@
+README.md
+  s_ff6f184669753d::t_97598377f3cc58 21,25-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "2fb18816361210412b79aaf41f6e7562495822bb",
+  "prompts": {},
+  "sessions": {
+    "s_ff6f184669753d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "010daf38-e72b-47bd-8185-f410b7d37060",
+        "model": "unknown"
+      },
+      "human_author": "TamirBanay <84981548+TamirBanay@users.noreply.github.com>"
+    }
+  }
+}
