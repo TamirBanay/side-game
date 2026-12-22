@@ -1,0 +1,45 @@
+.gitignore
+  s_ff6f184669753d::t_939de55108f713 2
+README.md
+  s_ff6f184669753d::t_9cf1c8d86a43d6 3,17,19-21,38-39,54,64-68,71,74-81,84,90,117
+app.js
+  s_ff6f184669753d::t_94e0e3f9d68d99 2-3,99,110,114-156
+games/2048.js
+  s_ff6f184669753d::t_a09cf12530a108 57
+games/fifteen.js
+  s_ff6f184669753d::t_0cbce63f2e7ef7 28
+games/memory.js
+  s_ff6f184669753d::t_2a651be305e75a 16
+games/mines.js
+  s_ff6f184669753d::t_7b8fde1abb7af8 39
+games/odd.js
+  s_ff6f184669753d::t_de1be4e0d9653f 1-31
+games/order.js
+  s_ff6f184669753d::t_896d78536b6745 1-25
+games/pause.js
+  s_ff6f184669753d::t_9bda206e65b21b 1
+games/sudoku.js
+  s_ff6f184669753d::t_d943738b5fb797 61
+index.html
+  s_ff6f184669753d::t_1f499536995135 11,26-27
+server.py
+  s_ff6f184669753d::t_ee66cc1dc1138f 1-130
+style.css
+  s_ff6f184669753d::t_194a3655bbf8c1 9-10,49-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "1d002d233b675c6403602b561695b82627342e0b",
+  "prompts": {},
+  "sessions": {
+    "s_ff6f184669753d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "010daf38-e72b-47bd-8185-f410b7d37060",
+        "model": "unknown"
+      },
+      "human_author": "TamirBanay <84981548+TamirBanay@users.noreply.github.com>"
+    }
+  }
+}
