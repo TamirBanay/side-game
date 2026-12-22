@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משחק צד</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav id="games" aria-label="בחירת משחק"></nav>
+<header>
+<div id="stats"></div>
+<div class="actions"><button id="undo">ביטול</button><button id="new">משחק חדש</button></div>
+</header>
+<div id="board"></div>
+<p id="message" role="status"></p>
+<div id="controls"></div>
+</main>
+<script src="games/2048.js"></script>
+<script src="games/sudoku.js"></script>
+<script src="games/mines.js"></script>
+<script src="games/memory.js"></script>
+<script src="games/fifteen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
