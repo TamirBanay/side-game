@@ -36,7 +36,7 @@ const mines = (() => {
   const flagsOf = list => Array.isArray(list) && list.length === N * N && list.every(v => typeof v === 'boolean')
 
   return {
-    id: 'mines', name: 'שולה מוקשים', columns: N,
+    id: 'mines', name: 'שולה מוקשים', columns: N, nudgeAfter: 15, isOver: s => isLost(s) || isWon(s),
     fresh: () => ({ mines: [], open: Array(N * N).fill(false), flags: Array(N * N).fill(false), flagging: false }),
     valid: s => !!s && Array.isArray(s.mines) && [0, COUNT].includes(s.mines.length) && s.mines.every(i => isCount(i) && i < N * N) && flagsOf(s.open) && flagsOf(s.flags),
     stats: s => [['מוקשים', COUNT - s.flags.filter(Boolean).length]],

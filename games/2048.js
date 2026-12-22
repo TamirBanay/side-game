@@ -54,13 +54,14 @@ const game2048 = (() => {
   }
 
   return {
-    id: '2048', name: '2048', undoable: true, controlColumns: 4,
+    id: '2048', name: '2048', undoable: true, controlColumns: 4, nudgeAfter: 60,
+    isOver: s => DIRECTIONS.every(([d]) => !slide(s.cells, d).moved),
     fresh: prev => ({ cells: spawn(spawn(Array(16).fill(0)).cells).cells, score: 0, best: prev ? prev.best : 0 }),
     valid: s => !!s && Array.isArray(s.cells) && s.cells.length === 16 && s.cells.some(Boolean) &&
       s.cells.every(n => isCount(n) && (n === 0 || (n > 1 && Number.isInteger(Math.log2(n))))) && isCount(s.score) && isCount(s.best),
     restore: (last, now) => ({ ...last, best: Math.max(last.best, now.best) }),
     stats: s => [['ניקוד', s.score], ['שיא', s.best]],
-    message: s => DIRECTIONS.every(([d]) => !slide(s.cells, d).moved)
+    message: s => game2048.isOver(s)
       ? 'אין יותר מהלכים. אפשר לבטל מהלך או להתחיל מחדש.' : 'חצים או גרירה. אריחים זהים מתחברים.',
     key: (s, key, set) => DIRECTIONS.some(([d]) => d === key) && (play(s, key, set), true),
     controls: (s, set) => DIRECTIONS.map(([d, arrow, label]) => makeButton(arrow, label, () => play(s, d, set))),

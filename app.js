@@ -1,6 +1,6 @@
 // Each game: { id, name, fresh(prev), valid(state), stats, message, draw, controls?,
-// key?, undoable?, restore? }. States are plain JSON and never changed in place.
-const GAMES = [game2048, sudoku, mines, memory, fifteen]
+// key?, undoable?, restore?, isOver?, nudgeAfter? }. States are plain JSON and never changed in place.
+const GAMES = [game2048, sudoku, mines, memory, fifteen, pause]
 const MAX_UNDO = 50
 const $ = id => document.getElementById(id)
 const keyOf = game => 'side-game:' + game.id
@@ -37,7 +37,32 @@ const set = (state, { quiet = false, hint } = {}) => {
   held = { state, undo }
   save()
   render(hint)
+  if (!quiet) countMove(state)
 }
+
+// The note says what to go back to. After a while, or when a game ends, its
+// label asks whether the answer is in. No sound, no timer, and play goes on.
+const NOTE = 'side-game:note'
+let moves = 0, isAsking = false
+const drawFocus = () => {
+  $('focus').classList.toggle('asking', isAsking)
+  $('ask').textContent = isAsking ? 'אולי התשובה כבר מוכנה?' : 'מה אעשה כשהתשובה תגיע?'
+  $('later').style.visibility = isAsking ? 'visible' : 'hidden'
+}
+const setAsking = next => { isAsking = next; moves = 0; drawFocus() }
+const countMove = state => {
+  moves++
+  if (!isAsking && (current.isOver?.(state) || moves >= (current.nudgeAfter || Infinity))) setAsking(true)
+}
+const loadNote = () => {
+  const note = readJson(NOTE)
+  $('note').value = typeof note === 'string' ? note : ''
+}
+$('note').oninput = () => write(NOTE, JSON.stringify($('note').value))
+$('note').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('note').blur() }
+$('later').onclick = () => setAsking(false)
+// Leaving the page is going to look, so the count starts over.
+addEventListener('blur', () => setAsking(false))
 
 const render = hint => {
   const { state, undo } = held
@@ -53,6 +78,7 @@ const render = hint => {
     box.append(name, number)
     return box
   }))
+  $('new').textContent = current.newLabel || 'משחק חדש'
   $('undo').style.visibility = undo.length ? 'visible' : 'hidden'
   $('board').replaceChildren(current.draw(state, set, hint))
   $('controls').replaceChildren(...(current.controls ? current.controls(state, set) : []))
@@ -80,7 +106,7 @@ $('games').append(...GAMES.map(game => {
 }))
 $('new').onclick = () => {
   // One step back returns the game that was left, in every game.
-  held = { state: current.fresh(held.state), undo: [held.state] }
+  held = { state: current.fresh(held.state), undo: current.keepsPrevious === false ? [] : [held.state] }
   save()
   render()
 }
@@ -95,7 +121,7 @@ $('undo').onclick = () => {
 const ARROWS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }
 const STEPS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }
 addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target === $('note')) return
   const direction = ARROWS[e.key]
   if (current.key?.(held.state, direction || e.key, set)) return e.preventDefault()
   if (!direction || !current.columns) return
@@ -106,7 +132,12 @@ addEventListener('keydown', e => {
   const x = at % n + STEPS[direction][0], y = Math.floor(at / n) + STEPS[direction][1]
   if (x >= 0 && x < n && y >= 0 && y < cells.length / n) cells[y * n + x].focus()
 })
-addEventListener('storage', e => { if (e.key === keyOf(current)) { held = load(current); render() } })
+addEventListener('storage', e => {
+  if (e.key === NOTE) loadNote()
+  if (e.key === keyOf(current)) { held = load(current); render() }
+})
 
 save()
 render()
+loadNote()
+drawFocus()

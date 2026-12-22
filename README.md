@@ -14,6 +14,14 @@ Side Game is built to be interrupted:
 - **Saved after every move.** Close the tab mid-game and pick up where you left off.
 - **Each game is saved separately.** Switch between them without losing progress.
 
+It also helps you get back to work, which is the harder part of a wait:
+
+- **A note to yourself.** Above the game, write what you will do when the answer arrives. It stays in view while you play.
+- **A gentle reminder.** After a number of moves, or when a game ends, the note's label asks whether the answer is ready. There is no sound or pop-up, and the game goes on. The page cannot tell when your answer has really arrived.
+- **A break without a game.** The last button suggests one small thing to do away from the screen, such as looking into the distance or drinking some water.
+
+There are no streaks, leaderboards or notifications, on purpose. They would make this one more thing to escape to.
+
 Keep it open in a browser tab or in a narrow window next to your work.
 
 ## The games
@@ -41,7 +49,7 @@ A few details:
 
 ## Your data
 
-Progress is stored in your browser's `localStorage`. The page has no accounts, analytics or server of its own, and it does not send your games anywhere. This also means that progress does not follow you to another browser or computer, and clearing the site's data erases it.
+Progress and your note are stored in your browser's `localStorage`. The page has no accounts, analytics or server of its own, and it does not send your games or your note anywhere. This also means that progress does not follow you to another browser or computer, and clearing the site's data erases it.
 
 ## Run it locally
 
@@ -65,7 +73,7 @@ Plain HTML, CSS and JavaScript, with no dependencies. It follows the system's li
 index.html      Page structure and script order
 style.css       Layout, themes and the look of each game
 app.js          Game switcher, saving, undo and keyboard handling
-games/          One file per game (2048.js also holds the shared helpers)
+games/          One file per game, plus pause.js for the break (2048.js also holds the shared helpers)
 ```
 
 ### Adding a game
@@ -91,4 +99,4 @@ Each game is one object with plain JSON state that is never changed in place. `a
 2. Load it in `index.html`, after `games/2048.js` and before `app.js`.
 3. Add `myGame` to the `GAMES` list at the top of `app.js`.
 
-`valid` checks a saved game before it is loaded; if it returns `false`, a new game starts. Games can also define `key` for keyboard input, `controls` for buttons under the board, and `restore` to adjust a state after undo.
+`valid` checks a saved game before it is loaded; if it returns `false`, a new game starts. Games can also define `key` for keyboard input, `controls` for buttons under the board, `restore` to adjust a state after undo, and `isOver` and `nudgeAfter` (a number of moves) to time the reminder.
