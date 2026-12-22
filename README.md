@@ -26,8 +26,6 @@ Keep it open in a browser tab or in a narrow window next to your work.
 
 ## The games
 
-The interface is in Hebrew.
-
 | Game | Goal | How to play |
 | --- | --- | --- |
 | **2048** | Merge equal tiles into bigger ones | Arrow keys, drag on the board, or the on-screen arrows |
@@ -40,14 +38,14 @@ The interface is in Hebrew.
 
 A few details:
 
-- **Sudoku** puzzles are generated in the browser, and each has exactly one solution. Notes mode (הערות) records small candidate numbers, and repeated numbers are marked.
+- **Sudoku** puzzles are generated in the browser, and each has exactly one solution. Notes mode records small candidate numbers, and repeated numbers are marked.
 - **Minesweeper** never puts a mine on or next to your first click. Clicking an open number with all its flags placed opens the cells around it. There is also a flag mode button for touch screens.
 - **Memory** leaves two mismatched cards face up until your next click, so you can look for as long as you like.
 - **15 Puzzle** boards are shuffled with legal moves only, so they can always be solved.
 
 ### Undo
 
-2048, Sudoku and 15 Puzzle keep up to 50 steps of undo (ביטול). In every game, undo also brings back the previous game if you press New game (משחק חדש) by mistake, as long as you have not made a move in the new one.
+2048, Sudoku and 15 Puzzle keep up to 50 steps of undo. In every game, undo also brings back the previous game if you press New game by mistake, as long as you have not made a move in the new one.
 
 ## Your data
 

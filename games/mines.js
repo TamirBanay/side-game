@@ -36,20 +36,20 @@ const mines = (() => {
   const flagsOf = list => Array.isArray(list) && list.length === N * N && list.every(v => typeof v === 'boolean')
 
   return {
-    id: 'mines', name: 'שולה מוקשים', columns: N,
+    id: 'mines', name: 'Minesweeper', columns: N,
     fresh: () => ({ mines: [], open: Array(N * N).fill(false), flags: Array(N * N).fill(false), flagging: false }),
     valid: s => !!s && Array.isArray(s.mines) && [0, COUNT].includes(s.mines.length) && s.mines.every(i => isCount(i) && i < N * N) && flagsOf(s.open) && flagsOf(s.flags),
-    stats: s => [['מוקשים', COUNT - s.flags.filter(Boolean).length]],
-    message: s => isLost(s) ? 'היה שם מוקש. אפשר להתחיל משחק חדש.' : isWon(s) ? 'ניקית את כל השדה!'
-      : 'לחיצה פותחת. לחיצה ימנית, או F, מסמנת דגל.',
+    stats: s => [['Mines', COUNT - s.flags.filter(Boolean).length]],
+    message: s => isLost(s) ? 'That was a mine. Start a new game any time.' : isWon(s) ? 'Field cleared!'
+      : 'Click to open. Right-click or press F to flag.',
     key: (s, key, set) => {
       const i = document.activeElement?.dataset.i
-      if (!['f', 'F', 'כ'].includes(key)) return false
+      if (!['f', 'F', '\u05db'].includes(key)) return false
       if (i !== undefined) flag(s, Number(i), set)
       return true
     },
     controls: (s, set) => {
-      const button = makeButton('⚑ מצב סימון דגלים', '', () => set({ ...s, flagging: !s.flagging }, { quiet: true }))
+      const button = makeButton('⚑ Flag mode', '', () => set({ ...s, flagging: !s.flagging }, { quiet: true }))
       button.setAttribute('aria-pressed', s.flagging)
       return [button]
     },
@@ -57,8 +57,8 @@ const mines = (() => {
       const over = isLost(s), mine = s.mines.includes(i), n = s.open[i] && !mine ? around(s, i) : 0
       const shown = s.open[i] || (over && mine && !s.flags[i])
       const text = shown ? (mine ? '✹' : n || '') : s.flags[i] ? '⚑' : ''
-      const state = shown ? (mine ? 'מוקש' : n || 'ריק') : s.flags[i] ? 'דגל' : 'סגור'
-      const cell = makeButton(text, `שורה ${Math.floor(i / N) + 1}, עמודה ${i % N + 1}: ${state}`, () => press(s, i, set))
+      const state = shown ? (mine ? 'mine' : n || 'empty') : s.flags[i] ? 'flag' : 'closed'
+      const cell = makeButton(text, `Row ${Math.floor(i / N) + 1}, column ${i % N + 1}: ${state}`, () => press(s, i, set))
       cell.dataset.i = i
       cell.oncontextmenu = e => { e.preventDefault(); flag(s, i, set) }
       if (shown) cell.classList.add('open')

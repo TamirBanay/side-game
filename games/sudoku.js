@@ -58,7 +58,7 @@ const sudoku = (() => {
   const digits = list => Array.isArray(list) && list.length === 81 && list.every(n => isCount(n) && n < 10)
 
   return {
-    id: 'sudoku', name: 'סודוקו', undoable: true, controlColumns: 6,
+    id: 'sudoku', name: 'Sudoku', undoable: true, controlColumns: 6,
     fresh: () => {
       const given = generate()
       return { given, cells: given, notes: Array(81).fill(0), pick: given.indexOf(0), noting: false }
@@ -67,9 +67,9 @@ const sudoku = (() => {
       Array.isArray(s.notes) && s.notes.length === 81 && s.notes.every(n => isCount(n) && n < 1024) && isCount(s.pick) && s.pick < 81,
     restore: (last, now) => last.given.join() === now.given.join() ? { ...last, noting: now.noting } : last,
     picked: s => s.pick,
-    stats: s => [['נשארו', s.cells.filter(n => !n).length]],
-    message: s => isDone(s.cells) ? 'פתרת את הסודוקו!' : s.cells.some((_, i) => isBad(s.cells, i))
-      ? 'יש מספר שחוזר באותה שורה, עמודה או ריבוע.' : 'בוחרים תא ומקלידים מספר.',
+    stats: s => [['To fill', s.cells.filter(n => !n).length]],
+    message: s => isDone(s.cells) ? 'Sudoku solved!' : s.cells.some((_, i) => isBad(s.cells, i))
+      ? 'A number repeats in a row, column or box.' : 'Pick a cell and type a number.',
     key: (s, key, set) => {
       if (STEPS[key]) {
         const row = Math.floor(s.pick / 9), to = s.pick + STEPS[key]
@@ -81,14 +81,14 @@ const sudoku = (() => {
       return false
     },
     controls: (s, set) => {
-      const notes = makeButton('הערות', '', () => set({ ...s, noting: !s.noting }, { quiet: true }))
+      const notes = makeButton('Notes', '', () => set({ ...s, noting: !s.noting }, { quiet: true }))
       notes.setAttribute('aria-pressed', s.noting)
       notes.style.gridColumn = 'span 2'
       return [...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => makeButton(n, '', () => enter(s, n, set))),
-        makeButton('⌫', 'מחיקה', () => enter(s, 0, set)), notes]
+        makeButton('⌫', 'Erase', () => enter(s, 0, set)), notes]
     },
     draw: (s, set) => makeGrid('sudoku', 9, s.cells.map((n, i) => {
-      const cell = makeButton(n || '', `שורה ${Math.floor(i / 9) + 1}, עמודה ${i % 9 + 1}: ${n || 'ריק'}`, () => set({ ...s, pick: i }, { quiet: true }))
+      const cell = makeButton(n || '', `Row ${Math.floor(i / 9) + 1}, column ${i % 9 + 1}: ${n || 'empty'}`, () => set({ ...s, pick: i }, { quiet: true }))
       cell.dataset.i = i
       if (!n && s.notes[i]) {
         const small = document.createElement('small')

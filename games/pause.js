@@ -1,19 +1,19 @@
 // Not a game: one small thing to do without leaving the chair.
 const pause = (() => {
   const IDEAS = [
-    ['👀', 'להרחיק מבט', 'להסתכל על הדבר הכי רחוק שרואים מכאן, עד שהעיניים נרגעות.'],
-    ['🙆', 'לשחרר כתפיים', 'להרים את הכתפיים לאט, להחזיק רגע ולשחרר. עוד פעמיים.'],
-    ['🌬️', 'לנשום לאט', 'שלוש נשימות רגילות, כשהנשיפה ארוכה קצת מהשאיפה.'],
-    ['✋', 'לתת לידיים לנוח', 'להוריד את הידיים מהמקלדת ולפתוח ולסגור את האצבעות לאט.'],
-    ['🧭', 'לחשוב על הצעד הבא', 'מה הדבר הראשון שכדאי לבדוק בתשובה כשהיא תגיע?'],
+    ['👀', 'Look away', 'Look at the farthest thing you can see from here until your eyes relax.'],
+    ['🙆', 'Loosen your shoulders', 'Raise your shoulders slowly, hold for a moment and let go. Twice more.'],
+    ['🌬️', 'Breathe slowly', 'Three normal breaths, each a little longer out than in.'],
+    ['✋', 'Rest your hands', 'Take your hands off the keyboard, then open and close your fingers slowly.'],
+    ['🧭', 'Think one step ahead', 'What is the first thing to check in the answer when it arrives?'],
   ]
 
   return {
-    id: 'pause', name: 'הפסקה', newLabel: 'רעיון אחר', keepsPrevious: false,
+    id: 'pause', name: 'Break', newLabel: 'Another idea', keepsPrevious: false,
     fresh: prev => ({ idea: pickRandom([...IDEAS.keys()].filter(i => i !== prev?.idea)) }),
     valid: s => !!s && isCount(s.idea) && s.idea < IDEAS.length,
     stats: () => [],
-    message: () => 'בלי ניקוד ובלי שעון.',
+    message: () => 'No score and no clock.',
     draw: s => {
       const [icon, title, text] = IDEAS[s.idea]
       const card = document.createElement('div')

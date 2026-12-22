@@ -9,12 +9,12 @@ const order = (() => {
   }
 
   return {
-    id: 'order', name: 'לפי הסדר', columns: 5,
+    id: 'order', name: 'In Order', columns: 5,
     fresh: () => ({ cells: shuffled(Array.from({ length: LAST }, (_, i) => i + 1)), next: 1, misses: 0, wrong: -1 }),
     valid: s => !!s && Array.isArray(s.cells) && s.cells.length === LAST && Array.from({ length: LAST }, (_, i) => i + 1).every(n => s.cells.includes(n)) &&
       Number.isInteger(s.next) && s.next >= 1 && s.next <= LAST + 1 && isCount(s.misses) && Number.isInteger(s.wrong),
-    stats: s => [['הבא', isDone(s) ? '✓' : s.next], ['טעויות', s.misses]],
-    message: s => isDone(s) ? 'מצאת את כל המספרים!' : 'לוחצים על המספרים מ-1 עד 25, לפי הסדר.',
+    stats: s => [['Next', isDone(s) ? '✓' : s.next], ['Misses', s.misses]],
+    message: s => isDone(s) ? 'All numbers found!' : 'Click the numbers from 1 to 25, in order.',
     draw: (s, set) => makeGrid('order', 5, s.cells.map((n, i) => {
       const cell = makeButton(n, '', () => press(s, i, set))
       cell.dataset.i = i

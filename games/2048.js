@@ -24,7 +24,7 @@ const shuffled = list => {
 }
 
 const game2048 = (() => {
-  const DIRECTIONS = [['left', '←', 'שמאלה'], ['up', '↑', 'למעלה'], ['down', '↓', 'למטה'], ['right', '→', 'ימינה']]
+  const DIRECTIONS = [['left', '←', 'Left'], ['up', '↑', 'Up'], ['down', '↓', 'Down'], ['right', '→', 'Right']]
   const COLORS = {2:['#eee4da','#5f574f'],4:['#ede0c8','#5f574f'],8:['#f2b179','#3d2a14'],16:['#f59563','#3d1f0c'],32:['#c9441f','#fff'],64:['#a82d15','#fff'],128:['#edcf72','#4a3a08'],256:['#edcc61','#4a3a08'],512:['#e5bd3c','#403104'],1024:['#d9a92a','#332703'],2048:['#2f7d5b','#fff']}
 
   const spawn = cells => {
@@ -60,9 +60,9 @@ const game2048 = (() => {
     valid: s => !!s && Array.isArray(s.cells) && s.cells.length === 16 && s.cells.some(Boolean) &&
       s.cells.every(n => isCount(n) && (n === 0 || (n > 1 && Number.isInteger(Math.log2(n))))) && isCount(s.score) && isCount(s.best),
     restore: (last, now) => ({ ...last, best: Math.max(last.best, now.best) }),
-    stats: s => [['ניקוד', s.score], ['שיא', s.best]],
+    stats: s => [['Score', s.score], ['Best', s.best]],
     message: s => game2048.isOver(s)
-      ? 'אין יותר מהלכים. אפשר לבטל מהלך או להתחיל מחדש.' : 'חצים או גרירה. אריחים זהים מתחברים.',
+      ? 'No moves left. Undo or start again.' : 'Arrow keys or drag. Equal tiles merge.',
     key: (s, key, set) => DIRECTIONS.some(([d]) => d === key) && (play(s, key, set), true),
     controls: (s, set) => DIRECTIONS.map(([d, arrow, label]) => makeButton(arrow, label, () => play(s, d, set))),
     draw: (s, set, added) => {
@@ -74,7 +74,7 @@ const game2048 = (() => {
         return el
       }))
       grid.setAttribute('role', 'img')
-      grid.setAttribute('aria-label', 'לוח: ' + [0, 4, 8, 12].map(r => s.cells.slice(r, r + 4).join(' ')).join(' / '))
+      grid.setAttribute('aria-label', 'Board: ' + [0, 4, 8, 12].map(r => s.cells.slice(r, r + 4).join(' ')).join(' / '))
       let start = null
       grid.onpointerdown = e => { start = [e.clientX, e.clientY]; grid.setPointerCapture(e.pointerId) }
       grid.onpointercancel = () => { start = null }

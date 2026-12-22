@@ -53,12 +53,12 @@ const render = hint => {
     box.append(name, number)
     return box
   }))
-  $('new').textContent = current.newLabel || 'משחק חדש'
+  $('new').textContent = current.newLabel || 'New game'
   $('undo').style.visibility = undo.length ? 'visible' : 'hidden'
   $('board').replaceChildren(current.draw(state, set, hint))
   $('controls').replaceChildren(...(current.controls ? current.controls(state, set) : []))
   $('controls').style.gridTemplateColumns = `repeat(${current.controlColumns || 1}, 1fr)`
-  $('message').textContent = canSave ? current.message(state) : 'השמירה לא זמינה כאן. סגירת הדף תאפס את המשחק.'
+  $('message').textContent = canSave ? current.message(state) : 'Saving is off here. Closing the page loses this game.'
 
   if (at !== undefined) $('board').querySelector(`[data-i="${current.picked ? current.picked(state) : at}"]`)?.focus()
   if (control >= 0) $('controls').children[control]?.focus()
@@ -114,10 +114,10 @@ render()
 
 // server.py knows when Claude Code is done; the public page has no such thing.
 const TEXT = {
-  idle: 'מחובר לקלוד. אין תשובה בדרך.',
-  working: 'קלוד עובד, אפשר לשחק בנחת.',
-  ready: 'התשובה מוכנה!',
-  waiting: 'קלוד מחכה לתשובה ממך.',
+  idle: 'Connected to Claude. No answer on the way.',
+  working: 'Claude is working. Take your time.',
+  ready: 'Your answer is ready!',
+  waiting: 'Claude is waiting for your reply.',
 }
 const TITLE = document.title
 let known = new Map(), shown = 'idle'

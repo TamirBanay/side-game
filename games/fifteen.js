@@ -25,7 +25,7 @@ const fifteen = (() => {
   }
 
   return {
-    id: 'fifteen', name: 'פאזל 15', undoable: true,
+    id: 'fifteen', name: '15 Puzzle', undoable: true,
     // Shuffled by legal moves alone, so it can always be solved.
     fresh: () => {
       let cells = GOAL
@@ -34,8 +34,8 @@ const fifteen = (() => {
       return { cells, moves: 0 }
     },
     valid: s => !!s && Array.isArray(s.cells) && s.cells.length === 16 && GOAL.every(n => s.cells.includes(n)) && isCount(s.moves),
-    stats: s => [['מהלכים', s.moves]],
-    message: s => isDone(s) ? `סידרת הכול ב-${s.moves} מהלכים!` : 'מסדרים מ-1 עד 15. לחיצה או חצים מזיזים לתא הריק.',
+    stats: s => [['Moves', s.moves]],
+    message: s => isDone(s) ? `Solved in ${s.moves} moves!` : 'Put 1 to 15 in order. Click a tile or use the arrows.',
     key: (s, key, set) => {
       if (!['left', 'right', 'up', 'down'].includes(key)) return false
       const i = from(s.cells, key)
