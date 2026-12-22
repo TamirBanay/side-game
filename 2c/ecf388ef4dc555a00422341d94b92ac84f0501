@@ -1,0 +1,37 @@
+README.md
+  s_ff6f184669753d::t_0deda1193d7f6d 17-24,52,76,102
+app.js
+  s_ff6f184669753d::t_79ade2c24903c7 2-3,40,43-66,81,109,124,135-138,142-143
+games/2048.js
+  s_ff6f184669753d::t_e24f2f8d4ebc59 57-58,64
+games/fifteen.js
+  s_ff6f184669753d::t_f6ad31bc1594bc 28
+games/memory.js
+  s_ff6f184669753d::t_3801f4cb536a49 16
+games/mines.js
+  s_ff6f184669753d::t_0d42e6be96d5c5 39
+games/pause.js
+  s_ff6f184669753d::t_71ee002440fa84 1-33
+games/sudoku.js
+  s_ff6f184669753d::t_b81651d82a744d 61
+index.html
+  s_ff6f184669753d::t_1a86262c19b6f5 11-14,29
+style.css
+  s_ff6f184669753d::t_1647c6daf61444 4,9-10,17,49-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "2cecf388ef4dc555a00422341d94b92ac84f0501",
+  "prompts": {},
+  "sessions": {
+    "s_ff6f184669753d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "010daf38-e72b-47bd-8185-f410b7d37060",
+        "model": "unknown"
+      },
+      "human_author": "TamirBanay <84981548+TamirBanay@users.noreply.github.com>"
+    }
+  }
+}
