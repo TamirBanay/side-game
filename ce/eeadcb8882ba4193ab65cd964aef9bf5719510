@@ -1,0 +1,33 @@
+README.md
+  s_ff6f184669753d::t_8924441f815098 21,40-47,98,101-104
+app.js
+  s_ff6f184669753d::t_fbc3c12886233c 3
+games/cards.js
+  s_ff6f184669753d::t_e4a5bc04f80a86 1-25
+games/code.js
+  s_ff6f184669753d::t_e0234cbc2cfa9d 1-39
+games/learn.js
+  s_ff6f184669753d::t_0e3b398a7699f3 1-29
+games/think.js
+  s_ff6f184669753d::t_fe881ff022b6fe 1-31
+index.html
+  s_ff6f184669753d::t_3e70a7d4641ef6 7,21-33
+style.css
+  s_ff6f184669753d::t_5cb7b7c166f1d4 1-2,61-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "ceeeadcb8882ba4193ab65cd964aef9bf5719510",
+  "prompts": {},
+  "sessions": {
+    "s_ff6f184669753d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "010daf38-e72b-47bd-8185-f410b7d37060",
+        "model": "unknown"
+      },
+      "human_author": "TamirBanay <84981548+TamirBanay@users.noreply.github.com>"
+    }
+  }
+}
