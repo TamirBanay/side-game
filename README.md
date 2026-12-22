@@ -18,6 +18,7 @@ It also helps you stay at the screen and get back to work:
 
 - **It tells you when the answer is ready.** Run it on your own computer and a line above the game follows Claude Code: working, ready, or waiting for you. See [Know when Claude is done](#know-when-claude-is-done).
 - **Short focus exercises.** In Order and Odd One Out take a minute or two and keep your eyes on the board.
+- **Something to think about.** Riddles, short code questions and practical tips, 20 of each. None repeats until you have seen them all.
 - **A break without a game.** The last button suggests one small thing to do in your chair, such as slow breaths or loosening your shoulders.
 
 There are no streaks, leaderboards or notifications, on purpose. They would make this one more thing to escape to.
@@ -35,6 +36,14 @@ Keep it open in a browser tab or in a narrow window next to your work.
 | **15 Puzzle** | Put the tiles in order from 1 to 15 | Click a tile or use the arrow keys |
 | **In Order** | Find the numbers from 1 to 25 on a mixed-up board | Click them one after the other |
 | **Odd One Out** | Find the line that leans differently, for ten rounds | Click it; the difference gets smaller each round |
+
+There are also three decks of cards:
+
+| Deck | What you get |
+| --- | --- |
+| **Think** | A riddle or an estimate, with the answer behind a button |
+| **Read Code** | A few lines of JavaScript or Python: what do they print? Pick one of four answers and see why |
+| **Learn** | One small tip for git, the terminal or the browser's developer tools |
 
 A few details:
 
@@ -86,8 +95,12 @@ index.html      Page structure and script order
 style.css       Layout, themes and the look of each game
 app.js          Game switcher, saving, undo and keyboard handling
 server.py       Optional local server that reports when Claude Code is done
-games/          One file per game, plus pause.js for the break (2048.js also holds the shared helpers)
+games/          One file per game or deck, plus pause.js for the break and cards.js for the decks (2048.js also holds the shared helpers)
 ```
+
+### Adding a question or a tip
+
+Add it at the end of the `CARDS` list in `games/think.js`, `games/code.js` or `games/learn.js`. Saved progress points at cards by number, so do not reorder them. In `code.js` the first option is the right one, and the page mixes the order.
 
 ### Adding a game
 

@@ -1,6 +1,6 @@
 // Each game: { id, name, fresh(prev), valid(state), stats, message, draw, controls?,
 // key?, undoable?, restore? }. States are plain JSON and never changed in place.
-const GAMES = [game2048, sudoku, mines, memory, fifteen, order, odd, pause]
+const GAMES = [game2048, sudoku, mines, memory, fifteen, order, odd, think, readCode, learn, pause]
 const MAX_UNDO = 50
 const $ = id => document.getElementById(id)
 const keyOf = game => 'side-game:' + game.id
